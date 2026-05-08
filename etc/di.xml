@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Rameera_ErpIntegration
+ *
+ * @category  MageMatch
+ * @package   Rameera\ErpIntegration
+ * @author    MageMatch <arjundhiman90@gmail.com>
+ * @copyright 2024 MageMatch
+ * @license   MIT
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Rameera\ErpIntegration\Component\OrderComposite">
+        <arguments>
+            <argument name="actions" xsi:type="array">
+                <item name="create" xsi:type="object">Rameera\ErpIntegration\Service\Action\CreateFactory</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Logger Handlers -->
+    <virtualType name="ErpRequestHandler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/erp.log</argument>
+            <argument name="filesystem" xsi:type="object">Magento\Framework\Filesystem\Driver\File</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Custom Logger  -->
+    <virtualType name="ErpRequestLogger" type="Monolog\Logger">
+        <arguments>
+            <argument name="name" xsi:type="string">erp</argument>
+            <argument name="handlers"  xsi:type="array">
+                <item name="system" xsi:type="object">ErpRequestHandler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Logger Injection -->
+    <virtualType name="ErpRequestAdapter" type="Rameera\Integration\HTTP\Client\Curl">
+        <arguments>
+            <argument name="logger" xsi:type="object">ErpRequestLogger</argument>
+        </arguments>
+    </virtualType>
+    <type name="Rameera\ErpIntegration\Consumer\Order">
+        <arguments>
+            <argument name="logger" xsi:type="object">ErpRequestLogger</argument>
+        </arguments>
+    </type>
+    <type name="Rameera\ErpIntegration\Component\ErpOrderPublisher">
+        <arguments>
+            <argument name="logger" xsi:type="object">ErpRequestLogger</argument>
+        </arguments>
+    </type>
+    <type name="Rameera\ErpIntegration\Component\SyncOrderToErp">
+        <arguments>
+            <argument name="logger" xsi:type="object">ErpRequestLogger</argument>
+        </arguments>
+    </type>
+
+    <virtualType name="ErpAccessToken" type="Rameera\ErpIntegration\Service\CreateAccessToken">
+        <arguments>
+            <argument name="curl" xsi:type="object">ErpRequestAdapter</argument>
+            <argument name="setting" xsi:type="object">Rameera\ErpIntegration\Configuration\Setting</argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Rameera\ErpIntegration\Adapter\Order">
+        <arguments>
+            <argument name="accessToken" xsi:type="object">ErpAccessToken</argument>
+            <argument name="client" xsi:type="object">ErpRequestAdapter</argument>
+        </arguments>
+    </type>
+
+    <preference for="Rameera\ErpIntegration\Api\Data\OrderDataInterface"
+                type="Rameera\ErpIntegration\Consumer\Data\Order" />
+
+    <preference for="Rameera\ErpIntegration\Api\OrderChangeStatusInterface"
+                type="Rameera\ErpIntegration\Service\ChangeOrderStatus" />
+
+    <preference for="Rameera\ErpIntegration\Api\Data\ErpPayloadInterface"
+                type="Rameera\ErpIntegration\Model\Erp\Payload" />
+    <preference for="Rameera\ErpIntegration\Api\Data\ErpPayloadOrderItemInterface"
+                type="Rameera\ErpIntegration\Model\Erp\PayloadOrderItem" />
+    <preference for="Rameera\ErpIntegration\Api\Data\ErpPayloadOrderItemStatusInterface"
+                type="Rameera\ErpIntegration\Model\Erp\PayloadOrderItemStatus" />
+
+    <type name="Magento\Quote\Model\Quote\Item\ToOrderItem">
+        <plugin name="convertQuoteItemToOrderItem" type="Rameera\ErpIntegration\Plugin\Model\Quote\Item\ToOrderItemPlugin" />
+    </type>
+</config>

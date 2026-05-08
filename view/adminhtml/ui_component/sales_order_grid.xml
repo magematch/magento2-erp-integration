@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * Rameera_ErpIntegration
+ *
+ * @category  MageMatch
+ * @package   Rameera\ErpIntegration
+ * @author    MageMatch <arjundhiman90@gmail.com>
+ * @copyright 2024 MageMatch
+ * @license   MIT
+ */
+-->
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <columns name="sales_order_columns">
+        <column name="rameera_erpintegration_sync_status"
+                class="Rameera\ErpIntegration\Ui\Component\Listing\Column\SyncStatus"
+                component="Rameera_ErpIntegration/js/grid/columns/sync_status">
+            <settings>
+                <filter>false</filter>
+                <sortable>false</sortable>
+                <label translate="true">ERP Sync Status</label>
+                <options class="Rameera\ErpIntegration\Ui\Component\Listing\Column\SyncStatus\Options"/>
+            </settings>
+        </column>
+    </columns>
+</listing>

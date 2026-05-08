@@ -1,0 +1,52 @@
+/**
+ * Rameera_ErpIntegration
+ *
+ * @category  MageMatch
+ * @package   Rameera\ErpIntegration
+ * @author    MageMatch <arjundhiman90@gmail.com>
+ * @copyright 2024 MageMatch
+ * @license   MIT
+ */
+
+@bg-processing: #E5F7FE;
+@color-processing: #006bb4;
+
+@bg-synced: #e5efe5;
+@color-synced: #006400;
+
+@bg-not-synced: #fae5e5;
+@color-not-synced: #e02b27;
+
+@bg-default: transparent;
+@color-default: #303030;
+
+.page-layout-admin-1column {
+    .sync-processing,
+    .sync-not-synced,
+    .sync-synced {
+        display: block;
+        font-weight: bold;
+        padding: 3px;
+        text-align: center;
+        text-transform: uppercase;
+        font-size: 13px;
+    }
+
+    .sync-processing {
+        background: @bg-processing;
+        border: 1px solid @color-processing;
+        color: @color-processing;
+    }
+
+    .sync-not-synced {
+        background: @bg-not-synced;
+        border: 1px solid @color-not-synced;
+        color: @color-not-synced;
+    }
+
+    .sync-synced {
+        background: @bg-synced;
+        border: 1px solid @color-synced;
+        color: @color-synced;
+    }
+}

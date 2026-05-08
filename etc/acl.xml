@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Rameera_ErpIntegration
+ *
+ * @category  MageMatch
+ * @package   Rameera\ErpIntegration
+ * @author    MageMatch <arjundhiman90@gmail.com>
+ * @copyright 2024 MageMatch
+ * @license   MIT
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Rameera_ErpIntegration::erp_integration"
+                          title="ERP Integration Settings"
+                          translate="title" sortOrder="110" />
+            </resource>
+        </resources>
+    </acl>
+</config>

@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Rameera_ErpIntegration
+ *
+ * @category  MageMatch
+ * @package   Rameera\ErpIntegration
+ * @author    MageMatch <arjundhiman90@gmail.com>
+ * @copyright 2024 MageMatch
+ * @license   MIT
+ */
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/orders/erp_notify" method="POST">
+        <service class="Rameera\ErpIntegration\Api\OrderChangeStatusInterface" method="changeStatus" />
+        <resources>
+            <resource ref="anonymous" />
+        </resources>
+    </route>
+</routes>

@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Rameera_ErpIntegration
+ *
+ * @category  MageMatch
+ * @package   Rameera\ErpIntegration
+ * @author    MageMatch <arjundhiman90@gmail.com>
+ * @copyright 2024 MageMatch
+ * @license   MIT
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="erp_integration" type="text" sortOrder="250" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>ERP Integration Settings</label>
+            <tab>rameera_integration</tab>
+            <resource>Rameera_ErpIntegration::erp_integration</resource>
+            <group id="access_token" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Access Token Settings</label>
+                <field id="base_url" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Base URL</label>
+                </field>
+                <field id="auth_endpoint_url" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Authentication Endpoint</label>
+                </field>
+                <field id="client_id" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Client ID</label>
+                </field>
+                <field id="client_secret" translate="label" type="obscure" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                    <label>Client Secret</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                </field>
+                <field id="grant_type" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Grant Type</label>
+                </field>
+                <field id="user_id" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>User ID</label>
+                </field>
+            </group>
+            <group id="orders" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>ERP Order Settings</label>
+                <field id="enabled" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Sync Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="base_url" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Base URL</label>
+                </field>
+                <field id="scope" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Access Scope</label>
+                </field>
+                <field id="oun" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>OUN Number</label>
+                </field>
+                <field id="secret_key" translate="label" type="obscure" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                    <label>Secret Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                </field>
+                <field id="create_endpoint_url" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Create Order Endpoint URL</label>
+                </field>
+                <field id="payment_tender_id" translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Payment Tender ID</label>
+                    <tooltip><![CDATA[Format: method_code|additional_information_key:additional_information_value. Skip additional information if not needed.]]></tooltip>
+                    <frontend_model>Rameera\ErpIntegration\Block\Adminhtml\System\Config\Form\Field\FieldArray\PaymentMethodTenderId</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

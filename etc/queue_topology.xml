@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Rameera_ErpIntegration
+ *
+ * @category  MageMatch
+ * @package   Rameera\ErpIntegration
+ * @author    MageMatch <arjundhiman90@gmail.com>
+ * @copyright 2024 MageMatch
+ * @license   MIT
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:etc/topology.xsd">
+    <exchange name="magento-sqs" type="topic" connection="sqs">
+        <binding id="syncOrderData" topic="erp_order_sync"
+                 destinationType="queue"
+                 destination="erp_order_sync"/>
+    </exchange>
+</config>

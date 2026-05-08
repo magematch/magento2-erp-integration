@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Rameera_ErpIntegration
+ *
+ * @category  MageMatch
+ * @package   Rameera\ErpIntegration
+ * @author    MageMatch <arjundhiman90@gmail.com>
+ * @copyright 2024 MageMatch
+ * @license   MIT
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <erp_integration>
+            <access_token>
+                <base_url>https://login.microsoftonline.com</base_url>
+                <client_secret backend_model="Magento\Config\Model\Config\Backend\Encrypted"/>
+                <auth_endpoint_url>94cd3284-d499-4a3a-aaa6-b9ce5cb56bcf/oauth2/token</auth_endpoint_url>
+                <grant_type>client_credentials</grant_type>
+                <user_id>ECOMMERCE</user_id>
+            </access_token>
+            <orders>
+                <enabled>0</enabled>
+                <base_url>https://webhooks.eu.workato.com</base_url>
+                <scope>api://d9e32fef-2619-4423-9100-72236137496f</scope>
+                <oun>MT00002_EUR</oun>
+                <secret_key backend_model="Magento\Config\Model\Config\Backend\Encrypted"/>
+                <create_endpoint_url>webhooks/rest/1f4ef320-d8bb-4556-9729-b79b6190028c/createordersat</create_endpoint_url>
+                <payment_tender_id>{"_1663230560483_483":{"payment_method":"free","tender_id":"11"},"_1663157899772_772":{"payment_method":"adyen_cc","tender_id":"11"},"_1663157925441_441":{"payment_method":"adyen_hpp|brand_code:applepay","tender_id":"13"},"_1663157935650_650":{"payment_method":"adyen_hpp|brand_code:paywithgoogle","tender_id":"15"},"_1663157943997_997":{"payment_method":"adyen_hpp|brand_code:paypal","tender_id":"16"}}</payment_tender_id>
+            </orders>
+        </erp_integration>
+    </default>
+</config>

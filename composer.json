@@ -1,0 +1,38 @@
+{
+    "name": "magematch/magento2-erp-integration",
+    "description": "Magento 2 ERP integration module for order sync, status updates, queue publishing, and admin sync tooling.",
+    "type": "magento2-module",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "MageMatch",
+            "email": "arjundhiman90@gmail.com",
+            "homepage": "https://magematch.com"
+        }
+    ],
+    "require": {
+        "php": "^8.1 || ^8.2 || ^8.3 || ^8.4",
+        "magento/framework": "^103.0",
+        "magematch/magento2-integration": "^1.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Rameera\\ErpIntegration\\": ""
+        }
+    },
+    "keywords": [
+        "magento",
+        "magento2",
+        "erp",
+        "integration",
+        "order-sync"
+    ],
+    "support": {
+        "issues": "https://github.com/magematch/magento2-erp-integration/issues",
+        "docs": "https://github.com/magematch/magento2-erp-integration#readme"
+    },
+    "homepage": "https://github.com/magematch/magento2-erp-integration"
+}

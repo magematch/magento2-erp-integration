@@ -1,0 +1,14 @@
+{
+    "sales_order": {
+        "column": {
+            "is_published_to_erp": true,
+            "is_synced_to_erp": true
+        }
+    },
+    "sales_order_item": {
+        "column": {
+            "offer_id": true,
+            "offer_name": true
+        }
+    }
+}

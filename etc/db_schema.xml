@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Rameera_ErpIntegration
+ *
+ * @category  MageMatch
+ * @package   Rameera\ErpIntegration
+ * @author    MageMatch <arjundhiman90@gmail.com>
+ * @copyright 2024 MageMatch
+ * @license   MIT
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="sales_order">
+        <column xsi:type="boolean" name="is_published_to_erp" nullable="true" default="false" comment="Is Published to ERP"/>
+        <column xsi:type="boolean" name="is_synced_to_erp" nullable="true" default="false" comment="Is Synced to ERP"/>
+    </table>
+    <table name="sales_order_item">
+        <column xsi:type="varchar" name="offer_id" nullable="true" length="255" comment="Product Offer ID"/>
+        <column xsi:type="varchar" name="offer_name" nullable="true" length="255" comment="Product Offer Name"/>
+    </table>
+</schema>
